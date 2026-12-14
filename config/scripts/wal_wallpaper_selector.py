@@ -8,7 +8,7 @@ from PIL import Image, ImageTk
 # Caminhos de configuração
 WALLPAPER_DIR = Path("/home/lelouch/.config/wallpapers")
 WAL_CACHE = Path.home() / ".cache" / "wal" / "colors.json"
-HYPRLAND_CONF = Path.home() / ".config" / "hypr" / "hyprland.conf"
+HYPRLAND_COLORS = Path.home() / ".config" / "hypr" / "colors.lua"
 HYPRPAPER_CONF = Path.home() / ".config" / "hypr" / "hyprpaper.conf"
 KITTY_CONF = Path.home() / ".config" / "kitty" / "kitty.conf"
 ZSHRC = Path.home() / ".zshrc"
@@ -25,18 +25,15 @@ def hex_to_rgba(hex_color, alpha='ee'):
     return f"rgba({hex_color[0:2]}{hex_color[2:4]}{hex_color[4:6]}{alpha})"
 
 def update_hyprland_conf(active_hex, inactive_hex):
-    lines = HYPRLAND_CONF.read_text().splitlines()
-    new_lines = []
-    for line in lines:
-        if line.strip().startswith("col.active_border"):
-            rgba = hex_to_rgba(active_hex)
-            new_lines.append(f"col.active_border = {rgba} {rgba} 45deg")
-        elif line.strip().startswith("col.inactive_border"):
-            rgba = hex_to_rgba(inactive_hex, 'aa')
-            new_lines.append(f"col.inactive_border = {rgba}")
-        else:
-            new_lines.append(line)
-    HYPRLAND_CONF.write_text("\n".join(new_lines))
+    # Hyprland 0.57+ usa config em Lua: hyprland.lua faz require("colors")
+    active = hex_to_rgba(active_hex)
+    inactive = hex_to_rgba(inactive_hex, "aa")
+    HYPRLAND_COLORS.write_text(
+        "return {\n"
+        f'    active   = "{active}",\n'
+        f'    inactive = "{inactive}",\n'
+        "}\n"
+    )
     subprocess.run(["hyprctl", "reload"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 def update_hyprpaper_conf(wallpaper_path):

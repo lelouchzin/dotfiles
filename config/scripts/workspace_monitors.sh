@@ -8,7 +8,8 @@ monitor2="HDMI-A-1"
 monitor1_ws=$workspace
 monitor2_ws=$((workspace + 10))
 
-hyprctl dispatch workspace $monitor1_ws
-hyprctl dispatch workspace $monitor2_ws
-hyprctl dispatch moveworkspacetomonitor $monitor2_ws $monitor2
-hyprctl dispatch moveworkspacetomonitor $monitor1_ws $monitor1
+# Hyprland 0.57+: dispatch recebe expressões Lua (hl.dsp.*)
+hyprctl dispatch "hl.dsp.focus({ workspace = $monitor1_ws })"
+hyprctl dispatch "hl.dsp.focus({ workspace = $monitor2_ws })"
+hyprctl dispatch "hl.dsp.workspace.move({ workspace = $monitor2_ws, monitor = \"$monitor2\" })"
+hyprctl dispatch "hl.dsp.workspace.move({ workspace = $monitor1_ws, monitor = \"$monitor1\" })"

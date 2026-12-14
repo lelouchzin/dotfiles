@@ -174,7 +174,7 @@ sudo reboot
 
 No login do **Ly**, selecione **Hyprland**.
 
-> Se seus monitores tiverem nomes diferentes de `eDP-1` e `HDMI-A-1`, edite `~/.config/hypr/hyprland.conf` e ajuste a seção `MONITORS`. Use `hyprctl monitors` para listar os seus.
+> Se seus monitores tiverem nomes diferentes de `eDP-1` e `HDMI-A-1`, edite `~/.config/hypr/hyprland.lua` e ajuste a seção `MONITORS`. Use `hyprctl monitors` para listar os seus.
 
 ---
 
@@ -187,7 +187,7 @@ monitor=eDP-1,1366x768@60,0x0,1          # tela interna
 monitor=HDMI-A-1,1920x1080@60,1366x0,1   # monitor externo
 ```
 
-Edite `~/.config/hypr/hyprland.conf` conforme sua configuração.
+Edite `~/.config/hypr/hyprland.lua` conforme sua configuração.
 
 ---
 
